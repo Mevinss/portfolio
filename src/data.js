@@ -8,6 +8,10 @@ export const LANGS = [["kz", "ҚАЗ"], ["ru", "РУС"], ["en", "ENG"]];
 
 export const T = {
   ru: {
+    nStats: "Статы", nQuests: "Квесты", nStory: "История", klass: "Класс: ML-инженер, компьютерное зрение", level: "Уровень 3 из 4: курс в ЕНУ",
+    flip: "Перевернуть карту", flipBack: "Лицевая сторона", statsH: "Характеристики", self: "Самооценка по шкале до 10. Наведите или нажмите на вершину, чтобы увидеть, где это пригодилось.",
+    where: "Где пригодилось", inv: "Инвентарь", invNote: "Тоже умею, но это не главное", questsH: "Квесты", reward: "Итог", storyH: "История персонажа", awards: "Достижения",
+    send: "Отправить в Telegram", draft: "Сообщение уже написано",
     nav: "Контакты", enu: "ЕНУ",
     first: "Аружан", last: "Серикпаева", role: "ML и компьютерное зрение", status: "Открыта к стажировкам",
     lead: "Учу модели видеть и слышать: от воды на радарных снимках до казахской речи.",
@@ -26,6 +30,10 @@ export const T = {
     copy: "Скопировать почту", copied: "Почта скопирована",
   },
   kz: {
+    nStats: "Статтар", nQuests: "Квесттер", nStory: "Тарих", klass: "Класс: ML-инженер, компьютерлік көру", level: "4-тен 3-деңгей: ЕҰУ-дағы курс",
+    flip: "Картаны аудару", flipBack: "Алдыңғы жағы", statsH: "Сипаттамалар", self: "10 балдық шкаладағы өзіндік баға. Қай жерде пайдаланғанымды көру үшін төбесін басыңыз.",
+    where: "Қайда пайдаландым", inv: "Инвентарь", invNote: "Мұны да білемін, бірақ негізгісі емес", questsH: "Квесттер", reward: "Нәтиже", storyH: "Кейіпкер тарихы", awards: "Жетістіктер",
+    send: "Telegram-ға жіберу", draft: "Хабарлама дайын тұр",
     nav: "Байланыс", enu: "ЕҰУ",
     first: "Аружан", last: "Серикпаева", role: "ML және компьютерлік көру", status: "Тағылымдамаға ашықпын",
     lead: "Модельдерді көруге және естуге үйретемін: радар суретіндегі судан қазақша сөйлеуге дейін.",
@@ -44,6 +52,10 @@ export const T = {
     copy: "Поштаны көшіру", copied: "Пошта көшірілді",
   },
   en: {
+    nStats: "Stats", nQuests: "Quests", nStory: "Story", klass: "Class: ML engineer, computer vision", level: "Level 3 of 4: year at ENU",
+    flip: "Flip the card", flipBack: "Front side", statsH: "Attributes", self: "Self-assessment out of 10. Point at or select a corner to see where I used it.",
+    where: "Where I used it", inv: "Inventory", invNote: "I can do these too, they are just not the core", questsH: "Quests", reward: "Outcome", storyH: "Character story", awards: "Achievements",
+    send: "Send on Telegram", draft: "Your message is already written",
     nav: "Contact", enu: "ENU",
     first: "Aruzhan", last: "Serikpayeva", role: "ML and computer vision", status: "Open to internships",
     lead: "I teach models to see and hear, from water in radar imagery to Kazakh speech.",
@@ -63,13 +75,14 @@ export const T = {
   },
 };
 
+// Оценки по шкале 1–10: поправьте под себя.
 export const SKILLS = [
-  ["Python", ["Flood Segmentation", "Van Gogh", "Jibek Joly", "Kazakh ASR", "WindPilot", "Gesture control"]],
-  ["SQL", ["Jibek Joly", "Kazakh ASR"]],
-  ["scikit-learn", ["Van Gogh", "WindPilot"]],
-  ["FastAPI", ["Jibek Joly", "WindPilot"]],
-  ["PyTorch", ["Flood Segmentation"]],
-  ["OpenCV", ["Gesture control"]],
+  { name: { ru: "Python", kz: "Python", en: "Python" }, value: 9, used: ["Flood Segmentation", "Van Gogh", "Jibek Joly", "Kazakh ASR", "WindPilot", "Gesture control"] },
+  { name: { ru: "Машинное обучение", kz: "Машиналық оқыту", en: "Machine learning" }, value: 8, used: ["scikit-learn", "XGBoost", "PyTorch", "Van Gogh", "WindPilot"] },
+  { name: { ru: "Компьютерное зрение", kz: "Компьютерлік көру", en: "Computer vision" }, value: 8, used: ["Flood Segmentation", "Gesture control", "OpenCV", "Attention U-Net"] },
+  { name: { ru: "Данные", kz: "Деректер", en: "Data" }, value: 7, used: ["pandas", "NumPy", "SQL", "infoLogia"] },
+  { name: { ru: "API и бэкенд", kz: "API және бэкенд", en: "API and backend" }, value: 6, used: ["FastAPI", "Flask", "Jibek Joly", "WindPilot"] },
+  { name: { ru: "Коммуникация", kz: "Коммуникация", en: "Communication" }, value: 9, used: ["infoLogia: CRM", "infoLogia: методист", "CyberShield 2026", "KTZ ALT 2026"] },
 ];
 export const ALSO = ["pandas", "NumPy", "TensorFlow", "MediaPipe", "XGBoost", "Flask", "REST API", "Docker", "Git", "Jupyter", "Java", "C++", "HTML/CSS", "Excel", "Power BI*", "Tableau*"];
 

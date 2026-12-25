@@ -8,8 +8,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/climate-crisis": "^6.0.0",
-    "@fontsource/golos-text": "^6.0.0",
+    "@fontsource-variable/onest": "^6.0.0",
+    "@fontsource-variable/tektur": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
