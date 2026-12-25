@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { T, LANGS, LINKS, MAIL, TG, PATH, ALSO } from "./data.js";
-import Water from "./Water.jsx";
+import Neural from "./Neural.jsx";
+import Scramble from "./Scramble.jsx";
+import Sphere from "./Sphere.jsx";
 import portrait from "./me.webp";
 import Radar from "./Radar.jsx";
 import Projects from "./Projects.jsx";
@@ -9,12 +11,12 @@ import Count from "./Count.jsx";
 import { useFx, initialMotion } from "./fx.js";
 import Dialog from "./Dialog.jsx";
 
-const load = () => { try { return JSON.parse(localStorage.getItem("pf6")) || {}; } catch { return {}; } };
+const load = () => { try { return JSON.parse(localStorage.getItem("pf7")) || {}; } catch { return {}; } };
 
 export default function App() {
   const saved = load();
   const [lang, setLang] = useState(saved.lang || "ru");
-  const [theme, setTheme] = useState(saved.theme || "light");
+  const [theme, setTheme] = useState(saved.theme || "dark");
   const [copied, setCopied] = useState(false);
   const [motion, setMotion] = useState(initialMotion);
   const [curtain, setCurtain] = useState(() => { try { return initialMotion() && !sessionStorage.getItem("pf-seen"); } catch { return false; } });
@@ -25,7 +27,7 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang === "kz" ? "kk" : lang;
     document.documentElement.dataset.theme = theme;
-    try { localStorage.setItem("pf6", JSON.stringify({ lang, theme })); } catch {}
+    try { localStorage.setItem("pf7", JSON.stringify({ lang, theme })); } catch {}
   }, [lang, theme]);
 
   useFx(lang, motion, ring);
@@ -53,7 +55,6 @@ export default function App() {
       {curtain && <div className="curtain" aria-hidden="true" onAnimationEnd={(e) => e.animationName === "lift" && setCurtain(false)}><span>{t.first} {t.last}</span></div>}
       <div className="ring-cursor" ref={ring} aria-hidden="true" />
       <div className="progress" />
-      {!motion && <button className="wake" onClick={toggleMotion}>✦ {t.motionOn}</button>}
       <nav>
         <div className="seg menu">{[["stats", t.nStats], ["quests", t.nQuests], ["story", t.nStory], ["contact", t.nav]].map(([id, n]) => <button key={id} onClick={() => go(id)}>{n}</button>)}</div>
         <div className="seg">{LANGS.map(([k, n]) => <button key={k} aria-pressed={lang === k} onClick={() => setLang(k)}>{n}</button>)}</div>
@@ -72,7 +73,7 @@ export default function App() {
                 <span key={w}>{[...word].map((c, k) => <b key={lang + k} style={{ "--k": k + w * 6 }}>{c}</b>)}</span>
               ))}
             </h1>
-            <p className="role">{t.role}</p>
+            <p className="role"><Scramble key={lang} text={t.role} /></p>
             <p className="lead">{t.lead}</p>
             <div className="actions">
               <a className="btn main" href={tg} target="_blank" rel="noopener">{t.write}</a>
@@ -80,11 +81,10 @@ export default function App() {
             </div>
             <p className="status"><i />{t.status}</p>
           </div>
-          <div className="shot">
-            <img src={portrait} alt={`${t.first} ${t.last}`} />
-            {t.facts.slice(0, 3).map(([a, b], k) => <div className="float" key={b} style={{ "--k": k }}><strong>{a}</strong><span>{b}</span></div>)}
+          <div className="shot" role="img" aria-label={`${t.first} ${t.last}`}>
+            {[0, 1, 2, 3, 4, 5].map((k) => <img key={k} src={portrait} alt="" style={{ "--k": k }} />)}
           </div>
-          <Water theme={theme} />
+          <Neural />
         </header>
 
         <div className="marquee" aria-hidden="true">
@@ -94,18 +94,19 @@ export default function App() {
         </div>
 
         <section id="stats" className="wrap">
-          <h2 data-reveal="title"><span>{t.statsH}</span></h2>
+          <h2 data-reveal="title"><span><Scramble text={t.statsH} /></span></h2>
           <p className="note">{t.self}</p>
           <Radar lang={lang} t={t} motion={motion} />
           <h3>{t.inv}</h3>
-          <ul className="inv" data-reveal="chips">{ALSO.map((s, k) => <li key={s} style={{ "--k": k }}>{s}</li>)}</ul>
+          <p className="note">{t.spin}</p>
+          <Sphere items={ALSO} />
           <p className="note">* {t.study}</p>
         </section>
 
         <Projects lang={lang} t={t} />
 
         <section id="story" className="wrap">
-          <h2 data-reveal="title"><span>{t.storyH}</span></h2>
+          <h2 data-reveal="title"><span><Scramble text={t.storyH} /></span></h2>
           <p className="about">{t.about.split(" ").map((w, k) => <span key={lang + k}>{w} </span>)}</p>
           <h3>{t.awards}</h3>
           <dl className="awards">{t.facts.map(([a, b], k) => <div key={b} data-reveal="flip" data-tilt style={{ "--k": k }}><dt><Count text={a} /></dt><dd>{b}</dd></div>)}</dl>
@@ -117,7 +118,7 @@ export default function App() {
       </main>
 
       <footer id="contact" className="wrap">
-        <h2 data-reveal="title"><span>{t.contactH}</span></h2>
+        <h2 data-reveal="title"><span><Scramble text={t.contactH} /></span></h2>
         <p className="note">{t.contactP}</p>
         <Dialog t={t} href={tg} />
         <div className="actions">

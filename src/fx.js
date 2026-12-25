@@ -1,9 +1,8 @@
 import { useEffect } from "react";
 
-// Animations follow the system setting until the visitor chooses otherwise.
+// Animations are on by default; the ✦ button in the header turns them off.
 export const initialMotion = () => {
-  try { const v = localStorage.getItem("pf-motion"); if (v) return v === "on"; } catch {}
-  return !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  try { return localStorage.getItem("pf-motion") !== "off"; } catch { return true; }
 };
 export const calm = () => document.documentElement.dataset.motion === "off";
 const clamp = (v) => Math.max(0, Math.min(1, v));

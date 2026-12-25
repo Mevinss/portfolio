@@ -1,6 +1,6 @@
 import { createRoot } from "react-dom/client";
-import "@fontsource-variable/cormorant-garamond";
-import "@fontsource-variable/manrope";
+import "@fontsource-variable/unbounded";
+import "@fontsource-variable/geologica";
 import App from "./App.jsx";
 import { initialMotion } from "./fx.js";
 import "./styles.css";

@@ -8,7 +8,8 @@ export const LANGS = [["kz", "ҚАЗ"], ["ru", "РУС"], ["en", "ENG"]];
 
 export const T = {
   ru: {
-    motionOn: "Включить анимации", motionL: "Анимации",
+    spin: "Покрутите шар мышкой или пальцем",
+    motionL: "Анимации",
     nStats: "Навыки", nQuests: "Проекты", nStory: "Обо мне", statsH: "Навыки", self: "Самооценка по шкале до 10. Наведите или нажмите на вершину, чтобы увидеть, где это пригодилось.",
     where: "Где пригодилось", inv: "Также владею", questsH: "Проекты", reward: "Результат", storyH: "Обо мне", awards: "Достижения",
     send: "Отправить в Telegram", draft: "Сообщение уже написано",
@@ -30,7 +31,8 @@ export const T = {
     copy: "Скопировать почту", copied: "Почта скопирована",
   },
   kz: {
-    motionOn: "Анимацияны қосу", motionL: "Анимация",
+    spin: "Шарды тінтуірмен не саусақпен айналдырыңыз",
+    motionL: "Анимация",
     nStats: "Дағдылар", nQuests: "Жобалар", nStory: "Мен туралы", statsH: "Дағдылар", self: "10 балдық шкаладағы өзіндік баға. Қай жерде пайдаланғанымды көру үшін төбесін басыңыз.",
     where: "Қайда пайдаландым", inv: "Сондай-ақ меңгергенмін", questsH: "Жобалар", reward: "Нәтиже", storyH: "Мен туралы", awards: "Жетістіктер",
     send: "Telegram-ға жіберу", draft: "Хабарлама дайын тұр",
@@ -52,7 +54,8 @@ export const T = {
     copy: "Поштаны көшіру", copied: "Пошта көшірілді",
   },
   en: {
-    motionOn: "Turn animations on", motionL: "Animations",
+    spin: "Drag the globe with a mouse or finger",
+    motionL: "Animations",
     nStats: "Skills", nQuests: "Projects", nStory: "About", statsH: "Skills", self: "Self-assessment out of 10. Point at or select a corner to see where I used it.",
     where: "Where I used it", inv: "I also use", questsH: "Projects", reward: "Outcome", storyH: "About me", awards: "Achievements",
     send: "Send on Telegram", draft: "Your message is already written",
