@@ -1,17 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { T, LANGS, LINKS, MAIL, TG, PATH, ALSO } from "./data.js";
 import Water from "./Water.jsx";
-import Card from "./Card.jsx";
+import portrait from "./me.webp";
 import Radar from "./Radar.jsx";
 import Quests from "./Quests.jsx";
 import Dialog from "./Dialog.jsx";
 
-const load = () => { try { return JSON.parse(localStorage.getItem("pf5")) || {}; } catch { return {}; } };
+const load = () => { try { return JSON.parse(localStorage.getItem("pf6")) || {}; } catch { return {}; } };
 
 export default function App() {
   const saved = load();
   const [lang, setLang] = useState(saved.lang || "ru");
-  const [theme, setTheme] = useState(saved.theme || "dark");
+  const [theme, setTheme] = useState(saved.theme || "light");
   const [copied, setCopied] = useState(false);
   const bar = useRef(null);
   const t = T[lang];
@@ -20,7 +20,7 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang === "kz" ? "kk" : lang;
     document.documentElement.dataset.theme = theme;
-    try { localStorage.setItem("pf5", JSON.stringify({ lang, theme })); } catch {}
+    try { localStorage.setItem("pf6", JSON.stringify({ lang, theme })); } catch {}
   }, [lang, theme]);
 
   useEffect(() => {
@@ -34,7 +34,6 @@ export default function App() {
 
   return (
     <>
-      <Water theme={theme} />
       <div className="progress" ref={bar} />
       <nav>
         <div className="seg menu">{[["stats", t.nStats], ["quests", t.nQuests], ["story", t.nStory], ["contact", t.nav]].map(([id, n]) => <button key={id} onClick={() => go(id)}>{n}</button>)}</div>
@@ -48,21 +47,17 @@ export default function App() {
       <main>
         <header className="hero">
           <div className="intro">
-            <h1>
-              {[t.first, t.last].map((word, w) => (
-                <span key={w}>{[...word].map((c, k) => <b key={lang + k} style={{ "--k": k + w * 6 }}>{c}</b>)}</span>
-              ))}
-            </h1>
-            <p className="klass">{t.klass}</p>
-            <p>{t.lead}</p>
-            <div className="xp"><div aria-hidden="true">{[0, 1, 2, 3].map((k) => <i key={k} className={k < 3 ? "full" : ""} style={{ "--k": k }} />)}</div><span>{t.level}</span></div>
+            <h1><span>{t.first}</span><span>{t.last}</span></h1>
+            <p className="role">{t.role}</p>
+            <p className="lead">{t.lead}</p>
             <div className="actions">
               <a className="btn main" href={tg} target="_blank" rel="noopener">{t.write}</a>
               <button className="btn" onClick={() => go("quests")}>{t.see}</button>
             </div>
             <p className="status"><i />{t.status}</p>
           </div>
-          <Card t={t} />
+          <img className="photo" src={portrait} alt={`${t.first} ${t.last}`} />
+          <Water theme={theme} />
         </header>
 
         <section id="stats" className="wrap">
@@ -70,7 +65,6 @@ export default function App() {
           <p className="note">{t.self}</p>
           <Radar lang={lang} t={t} />
           <h3>{t.inv}</h3>
-          <p className="note">{t.invNote}</p>
           <ul className="inv">{ALSO.map((s) => <li key={s}>{s}</li>)}</ul>
           <p className="note">* {t.study}</p>
         </section>

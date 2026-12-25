@@ -8,9 +8,8 @@ export const LANGS = [["kz", "ҚАЗ"], ["ru", "РУС"], ["en", "ENG"]];
 
 export const T = {
   ru: {
-    nStats: "Статы", nQuests: "Квесты", nStory: "История", klass: "Класс: ML-инженер, компьютерное зрение", level: "Уровень 3 из 4: курс в ЕНУ",
-    flip: "Перевернуть карту", flipBack: "Лицевая сторона", statsH: "Характеристики", self: "Самооценка по шкале до 10. Наведите или нажмите на вершину, чтобы увидеть, где это пригодилось.",
-    where: "Где пригодилось", inv: "Инвентарь", invNote: "Тоже умею, но это не главное", questsH: "Квесты", reward: "Итог", storyH: "История персонажа", awards: "Достижения",
+    nStats: "Навыки", nQuests: "Проекты", nStory: "Обо мне", statsH: "Навыки", self: "Самооценка по шкале до 10. Наведите или нажмите на вершину, чтобы увидеть, где это пригодилось.",
+    where: "Где пригодилось", inv: "Также владею", questsH: "Проекты", reward: "Результат", storyH: "Обо мне", awards: "Достижения",
     send: "Отправить в Telegram", draft: "Сообщение уже написано",
     nav: "Контакты", enu: "ЕНУ",
     first: "Аружан", last: "Серикпаева", role: "ML и компьютерное зрение", status: "Открыта к стажировкам",
@@ -30,9 +29,8 @@ export const T = {
     copy: "Скопировать почту", copied: "Почта скопирована",
   },
   kz: {
-    nStats: "Статтар", nQuests: "Квесттер", nStory: "Тарих", klass: "Класс: ML-инженер, компьютерлік көру", level: "4-тен 3-деңгей: ЕҰУ-дағы курс",
-    flip: "Картаны аудару", flipBack: "Алдыңғы жағы", statsH: "Сипаттамалар", self: "10 балдық шкаладағы өзіндік баға. Қай жерде пайдаланғанымды көру үшін төбесін басыңыз.",
-    where: "Қайда пайдаландым", inv: "Инвентарь", invNote: "Мұны да білемін, бірақ негізгісі емес", questsH: "Квесттер", reward: "Нәтиже", storyH: "Кейіпкер тарихы", awards: "Жетістіктер",
+    nStats: "Дағдылар", nQuests: "Жобалар", nStory: "Мен туралы", statsH: "Дағдылар", self: "10 балдық шкаладағы өзіндік баға. Қай жерде пайдаланғанымды көру үшін төбесін басыңыз.",
+    where: "Қайда пайдаландым", inv: "Сондай-ақ меңгергенмін", questsH: "Жобалар", reward: "Нәтиже", storyH: "Мен туралы", awards: "Жетістіктер",
     send: "Telegram-ға жіберу", draft: "Хабарлама дайын тұр",
     nav: "Байланыс", enu: "ЕҰУ",
     first: "Аружан", last: "Серикпаева", role: "ML және компьютерлік көру", status: "Тағылымдамаға ашықпын",
@@ -52,9 +50,8 @@ export const T = {
     copy: "Поштаны көшіру", copied: "Пошта көшірілді",
   },
   en: {
-    nStats: "Stats", nQuests: "Quests", nStory: "Story", klass: "Class: ML engineer, computer vision", level: "Level 3 of 4: year at ENU",
-    flip: "Flip the card", flipBack: "Front side", statsH: "Attributes", self: "Self-assessment out of 10. Point at or select a corner to see where I used it.",
-    where: "Where I used it", inv: "Inventory", invNote: "I can do these too, they are just not the core", questsH: "Quests", reward: "Outcome", storyH: "Character story", awards: "Achievements",
+    nStats: "Skills", nQuests: "Projects", nStory: "About", statsH: "Skills", self: "Self-assessment out of 10. Point at or select a corner to see where I used it.",
+    where: "Where I used it", inv: "I also use", questsH: "Projects", reward: "Outcome", storyH: "About me", awards: "Achievements",
     send: "Send on Telegram", draft: "Your message is already written",
     nav: "Contact", enu: "ENU",
     first: "Aruzhan", last: "Serikpayeva", role: "ML and computer vision", status: "Open to internships",

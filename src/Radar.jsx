@@ -32,7 +32,7 @@ export default function Radar({ lang, t }) {
       </svg>
       <div className="panel used" aria-live="polite">
         <div className="score"><strong>{s.name[lang]}</strong><b>{s.value}<small>/10</small></b></div>
-        <div className="meter" aria-hidden="true">{Array.from({ length: MAX }, (_, k) => <i key={on + "-" + k} className={k < s.value ? "full" : ""} style={{ "--k": k }} />)}</div>
+        <div className="meter" aria-hidden="true"><i style={{ width: s.value * 10 + "%" }} /></div>
         <p>{t.where}</p>
         <ul key={on}>{s.used.map((p, k) => <li key={p} style={{ "--k": k }}>{p}</li>)}</ul>
       </div>

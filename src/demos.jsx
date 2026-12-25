@@ -35,7 +35,7 @@ function Wave({ t }) {
     c.addEventListener("pointermove", move); c.addEventListener("pointerdown", move);
     const loop = () => {
       if (c.width !== c.clientWidth) { c.width = c.clientWidth; c.height = c.clientHeight; }
-      const mid = c.height / 2; g.clearRect(0, 0, c.width, c.height); g.fillStyle = "#35b6f5";
+      const mid = c.height / 2; g.clearRect(0, 0, c.width, c.height); g.fillStyle = "#9db3d4";
       amp += (0.3 - amp) * 0.02; if (!calm) ph += 0.07;
       for (let x = 3; x < c.width; x += 9) {
         const near = Math.exp(-(((x - mx) / 46) ** 2));
