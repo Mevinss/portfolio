@@ -1,11 +1,11 @@
 import { useEffect, useRef } from "react";
+import { calm } from "./fx.js";
 // Quiet water over the first screen only: a height-field wave simulation that answers mouse and touch.
 export default function Water({ theme }) {
   const ref = useRef(null), th = useRef(theme);
   th.current = theme;
   useEffect(() => {
     const cv = ref.current, cx = cv.getContext("2d"), host = cv.parentElement;
-    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let w, h, a, b, img, box, raf = 0, idle = 0, last = null;
     const loop = () => {
       const d = img.data, dark = th.current === "dark";
@@ -44,13 +44,12 @@ export default function Water({ theme }) {
       }
       idle = 0; if (!raf) raf = requestAnimationFrame(loop);
     };
-    const strength = calm ? 0.5 : 1;
     // one soft ripple every 60px of travel, not a continuous stream
     const move = (e) => {
       if (last && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 60) return;
-      last = { x: e.clientX, y: e.clientY }; drop(e, 36 * strength);
+      last = { x: e.clientX, y: e.clientY }; !calm() && drop(e, 36);
     };
-    const down = (e) => drop(e, 90 * strength);
+    const down = (e) => !calm() && drop(e, 90);
     const touch = (e) => { const t = e.touches[0]; if (t) move(t); }; // pointermove stops once a finger scrolls
     const events = [["pointermove", move], ["pointerdown", down], ["touchmove", touch]];
     const ro = new ResizeObserver(size);

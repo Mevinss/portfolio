@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { calm } from "./fx.js";
 function Compare({ a, b, cap, ratio }) {
   const [x, setX] = useState(50);
   return (
@@ -29,14 +30,14 @@ function Gogh({ lang, t }) {
 function Wave({ t }) {
   const ref = useRef(null);
   useEffect(() => {
-    const c = ref.current, g = c.getContext("2d"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const c = ref.current, g = c.getContext("2d");
     let raf, amp = 0.3, ph = 0, mx = -999;
     const move = (e) => { const r = c.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width * c.width; amp = 1; };
     c.addEventListener("pointermove", move); c.addEventListener("pointerdown", move);
     const loop = () => {
       if (c.width !== c.clientWidth) { c.width = c.clientWidth; c.height = c.clientHeight; }
       const mid = c.height / 2; g.clearRect(0, 0, c.width, c.height); g.fillStyle = "#9db3d4";
-      amp += (0.3 - amp) * 0.02; if (!calm) ph += 0.07;
+      amp += (0.3 - amp) * 0.02; if (!calm()) ph += 0.07;
       for (let x = 3; x < c.width; x += 9) {
         const near = Math.exp(-(((x - mx) / 46) ** 2));
         const k = 8 + Math.abs(Math.sin(x * 0.045 + ph) * Math.sin(x * 0.013 - ph * 0.7)) * mid * (0.6 + amp) + near * mid * amp;
